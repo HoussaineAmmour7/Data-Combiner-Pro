@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Combiner Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #1f2937;
+      --bg-input: #0b0f19;
+      --border-color: #374151;
+      --border-focus: #6366f1;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-accent: #818cf8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .control-item label {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    input[type="text"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      width: 70px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--border-focus);
+    }
+
+    .checkbox-custom {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-custom input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--border-color);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      flex: 1;
+      min-height: 520px;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .drop-zone {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      background: var(--bg-input);
+      border: none;
+      color: var(--text-main);
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.825rem;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      white-space: pre;
+    }
+
+    textarea::placeholder {
+      color: #4b5563;
+    }
+
+    .status-bar {
+      padding: 0.5rem 1rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .alert-warning {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--warning);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <h1>Data Combiner Pro</h1>
+    </div>
+    <div style="font-size: 0.8rem; color: var(--text-muted);">High-Performance Batch Engine</div>
+  </header>
+
+  <main class="container">
+    <div id="mismatchAlert" class="alert alert-warning">
+      <span>⚠️ Warning: Input columns have mismatched row counts. Unmatched rows will output empty fields.</span>
+    </div>
+
+    <section class="toolbar">
+      <div class="tool-group">
+        <div class="control-item">
+          <label for="delimiter">Separator:</label>
+          <input type="text" id="delimiter" value=";" maxlength="10">
+        </div>
+
+        <label class="checkbox-custom">
+          <input type="checkbox" id="trimWhitespace" checked> Auto-Trim Whitespace
+        </label>
+
+        <label class="checkbox-custom">
+          <input type="checkbox" id="skipEmpty"> Skip Blank Rows
+        </label>
+
+        <label class="checkbox-custom">
+          <input type="checkbox" id="removeDuplicates"> Remove Duplicates
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="processData()">
+          <span>Execute Join</span>
+        </button>
+        <button class="btn" onclick="clearAll()">Clear</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Column 1 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Column 1 (Prefix)</span>
+          <span class="badge" id="countCol1">0 Rows</span>
+        </div>
+        <div class="drop-zone">
+          <textarea id="col1" placeholder="[895184624fE5B7B]&#10;[895184624fE5B7C]" oninput="handleInput()"></textarea>
+        </div>
+        <div class="status-bar">
+          <input type="file" id="fileCol1" accept=".txt,.csv" style="display:none" onchange="loadFile(event, 'col1')">
+          <button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="document.getElementById('fileCol1').click()">Load .txt</button>
+          <span id="sizeCol1">0 KB</span>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Column 2 (Suffix)</span>
+          <span class="badge" id="countCol2">0 Rows</span>
+        </div>
+        <div class="drop-zone">
+          <textarea id="col2" placeholder="111.22.222.33:92&#10;111.22.222.34:92" oninput="handleInput()"></textarea>
+        </div>
+        <div class="status-bar">
+          <input type="file" id="fileCol2" accept=".txt,.csv" style="display:none" onchange="loadFile(event, 'col2')">
+          <button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="document.getElementById('fileCol2').click()">Load .txt</button>
+          <span id="sizeCol2">0 KB</span>
+        </div>
+      </div>
+
+      <!-- Combined Output -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Merged Output</span>
+          <span class="badge" id="countOut">0 Rows</span>
+        </div>
+        <div class="drop-zone">
+          <textarea id="output" readonly placeholder="[895184624fE5B7B];111.22.222.33:92"></textarea>
+        </div>
+        <div class="status-bar">
+          <button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="copyToClipboard()">Copy All</button>
+          <button class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="downloadResult()">Download .txt</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Data copied to clipboard!</div>
+
+  <script>
+    function parseLines(text, trim) {
+      if (!text) return [];
+      let lines = text.split(/\r?\n/);
+      if (trim) {
+        lines = lines.map(l => l.trim());
+      }
+      return lines;
+    }
+
+    function handleInput() {
+      updateCounts();
+      processData();
+    }
+
+    function processData() {
+      const col1Text = document.getElementById('col1').value;
+      const col2Text = document.getElementById('col2').value;
+      const delimiter = document.getElementById('delimiter').value;
+      
+      const shouldTrim = document.getElementById('trimWhitespace').checked;
+      const skipEmpty = document.getElementById('skipEmpty').checked;
+      const dedupe = document.getElementById('removeDuplicates').checked;
+
+      const lines1 = parseLines(col1Text, shouldTrim);
+      const lines2 = parseLines(col2Text, shouldTrim);
+
+      const maxLen = Math.max(lines1.length, lines2.length);
+      const alertEl = document.getElementById('mismatchAlert');
+      
+      if (lines1.length > 0 && lines2.length > 0 && lines1.length !== lines2.length) {
+        alertEl.style.display = 'flex';
+      } else {
+        alertEl.style.display = 'none';
+      }
+
+      let combined = [];
+
+      for (let i = 0; i < maxLen; i++) {
+        const val1 = lines1[i] || '';
+        const val2 = lines2[i] || '';
+
+        if (skipEmpty && !val1 && !val2) continue;
+
+        combined.push(`${val1}${delimiter}${val2}`);
+      }
+
+      if (dedupe) {
+        combined = [...new Set(combined)];
+      }
+
+      document.getElementById('output').value = combined.join('\n');
+      updateCounts();
+    }
+
+    function updateCounts() {
+      const getStats = (id) => {
+        const val = document.getElementById(id).value;
+        const lines = val ? val.split(/\r?\n/).length : 0;
+        const bytes = new Blob([val]).size;
+        return { lines, kb: (bytes / 1024).toFixed(1) };
+      };
+
+      const c1 = getStats('col1');
+      const c2 = getStats('col2');
+      const cOut = getStats('output');
+
+      document.getElementById('countCol1').textContent = `${c1.lines} Rows`;
+      document.getElementById('sizeCol1').textContent = `${c1.kb} KB`;
+
+      document.getElementById('countCol2').textContent = `${c2.lines} Rows`;
+      document.getElementById('sizeCol2').textContent = `${c2.kb} KB`;
+
+      document.getElementById('countOut').textContent = `${cOut.lines} Rows`;
+    }
+
+    function loadFile(event, targetId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(targetId).value = e.target.result;
+        handleInput();
+      };
+      reader.readAsText(file);
+    }
+
+    function copyToClipboard() {
+      const out = document.getElementById('output');
+      if (!out.value) return;
+
+      navigator.clipboard.writeText(out.value).then(() => {
+        showToast('Output copied to clipboard');
+      });
+    }
+
+    function downloadResult() {
+      const val = document.getElementById('output').value;
+      if (!val) return;
+
+      const blob = new Blob([val], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `combined_output_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function clearAll() {
+      document.getElementById('col1').value = '';
+      document.getElementById('col2').value = '';
+      document.getElementById('output').value = '';
+      document.getElementById('fileCol1').value = '';
+      document.getElementById('fileCol2').value = '';
+      updateCounts();
+      document.getElementById('mismatchAlert').style.display = 'none';
+    }
+
+    // Auto-process toggle listeners
+    document.querySelectorAll('input[type="checkbox"], #delimiter').forEach(el => {
+      el.addEventListener('change', processData);
+      el.addEventListener('keyup', processData);
+    });
+  </script>
+</body>
+</html>
